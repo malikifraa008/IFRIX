@@ -1,0 +1,149 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IFRIX — Your AI Space</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-symbol">∞</div>
+            <span>IFRIX</span>
+        </div>
+
+        <button class="new-chat-btn" id="newChatBtn">
+            <span>＋</span> New Chat
+        </button>
+
+        <div class="recent-heading">YOUR CONVERSATIONS</div>
+        <div class="chat-list" id="chatList"></div>
+
+        <div class="sidebar-bottom">
+            <div class="user-profile">
+                <div class="profile-avatar">I</div>
+                <div>
+                    <strong>IFRIX USER</strong>
+                    <small>Created by ifra malik</small>
+                </div>
+            </div>
+        </div>
+
+    </aside>
+
+    <!-- MAIN AREA -->
+    <main class="main-area">
+
+        <header class="topbar">
+            <button class="menu-btn" id="menuBtn">☰</button>
+
+            <span class="mobile-brand">IFRIX</span>
+
+            <div class="status">
+                <span class="status-dot"></span>
+                IFRIX AI
+            </div>
+        </header>
+
+        <!-- CHAT AREA -->
+        <section class="chat-area" id="chatArea">
+
+            <div class="welcome-screen" id="welcomeScreen">
+
+                <!-- <p class="welcome-small">A NEW WAY TO THINK</p> -->
+
+                <h1>
+                    Think beyond.<br>
+                    Create with <span>IFRIX.</span>
+                </h1>
+
+                <p class="welcome-description">
+                    Your personal space to explore ideas,
+                    discover possibilities and create something amazing.
+                </p>
+                <div class="suggestions">
+
+                    <button class="suggestion"
+                        data-prompt="Help me learn something new today.">
+                        <span></span>
+                        <div>
+                            <strong>Learn something</strong>
+                            <small>Explore new knowledge</small>
+                        </div>
+                    </button>
+
+                    <button class="suggestion"
+                        data-prompt="Give me creative ideas.">
+                        <span></span>
+                        <div>
+                            <strong>Creative ideas</strong>
+                            <small>Think outside the box</small>
+                        </div>
+                    </button>
+
+                    <button class="suggestion"
+                        data-prompt="Help me with coding.">
+                        <span></span>
+                        <div>
+                            <strong>Code with AI</strong>
+                            <small>Build something new</small>
+                        </div>
+                    </button>
+                </div>
+
+            </div>
+
+            <div class="messages" id="messages"></div>
+
+        </section>
+
+        <!-- INPUT -->
+      <footer class="input-section">
+
+    <div class="input-box">
+
+        <textarea
+            id="messageInput"
+            placeholder="Ask IFRIX anything..."
+            rows="1"
+        ></textarea>
+
+        <div class="action-buttons">
+
+            <button class="icon-btn" id="voiceBtn" title="Voice input">
+                🕪
+            </button>
+
+            <button class="send-btn" id="sendBtn" title="Send message">
+                ↑
+            </button>
+
+        </div>
+
+    </div>
+
+    <p class="footer-note">
+        IFRIX · Your thoughts, your space.<br>
+         AI can make mistake,so double check responses
+            
+    </p>    
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify/dist/purify.min.js"></script>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
