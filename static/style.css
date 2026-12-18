@@ -988,3 +988,60 @@ body {
         margin-top: 6px;
     }
 }
+
+/* IFRIX MOBILE FINAL OVERRIDE */
+
+@media (max-width: 700px) {
+
+    .app-container {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        width: 100%;
+        height: auto;
+        overflow: hidden;
+    }
+
+    .main-area {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        min-height: 0;
+        overflow: hidden;
+    }
+
+    .chat-area {
+        flex: 1 1 0;
+        min-height: 0;
+        overflow-y: auto;
+    }
+
+    .input-section {
+        flex-shrink: 0;
+        width: 100%;
+        padding: 10px 12px 26px;
+        background: #080509;
+    }
+
+    .input-box {
+        width: 100%;
+        min-height: 55px;
+    }
+
+    .action-buttons {
+        flex-shrink: 0;
+    }
+
+    .icon-btn svg {
+        display: block;
+        width: 21px;
+        height: 21px;
+    }
+
+    .send-btn {
+        display: grid;
+        place-items: center;
+    }
+}
