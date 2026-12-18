@@ -576,3 +576,70 @@ button {
         padding-bottom: 5px;
     }
 }
+/* FINAL MOBILE LAYOUT FIX */
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+}
+
+@media (max-width: 700px) {
+
+    body {
+        height: 100%;
+        overflow: hidden;
+    }
+
+    .app-container {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100vh;
+        height: 100dvh;
+        min-height: 0;
+        overflow: hidden;
+    }
+
+    .main-area {
+        width: 100%;
+        height: 100%;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+    }
+
+    .topbar {
+        flex: 0 0 55px;
+        height: 55px;
+    }
+
+    .chat-area {
+        flex: 1 1 0;
+        min-height: 0;
+        overflow-x: hidden;
+        overflow-y: auto;
+        padding: 5px 12px;
+    }
+
+    .welcome-screen {
+        margin: 10px auto 15px;
+    }
+
+    .input-section {
+        position: relative;
+        flex: 0 0 auto;
+        width: 100%;
+        margin: 0 auto;
+        padding: 8px 10px;
+        padding-bottom: max(8px, env(safe-area-inset-bottom));
+        background: #080509;
+    }
+
+    .footer-note {
+        margin-top: 5px;
+    }
+}    

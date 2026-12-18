@@ -837,9 +837,39 @@ messageInput.addEventListener("keydown", event => {
 
 newChatBtn.addEventListener("click", createNewChat);
 
-menuBtn.addEventListener("click", () => {
+
+// MOBILE SIDEBAR TOGGLE
+
+menuBtn.addEventListener("click", (event) => {
+    event.stopPropagation();
     sidebar.classList.toggle("active");
 });
+
+
+// CLOSE SIDEBAR WHEN CLICKING OUTSIDE
+
+document.addEventListener("click", (event) => {
+    if (
+        window.innerWidth <= 700 &&
+        sidebar.classList.contains("active") &&
+        !sidebar.contains(event.target) &&
+        !menuBtn.contains(event.target)
+    ) {
+        sidebar.classList.remove("active");
+    }
+});
+
+
+// CLOSE SIDEBAR WITH ESCAPE KEY
+
+document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+        sidebar.classList.remove("active");
+    }
+});
+
+
+// SUGGESTION BUTTONS
 
 document.querySelectorAll(".suggestion").forEach(button => {
     button.addEventListener("click", () => {
@@ -847,5 +877,8 @@ document.querySelectorAll(".suggestion").forEach(button => {
         sendMessage();
     });
 });
+
+
+// INITIALIZE
 
 renderChatList();
