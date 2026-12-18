@@ -643,3 +643,232 @@ body {
         margin-top: 5px;
     }
 }    
+
+
+
+/* COMPLETE MOBILE RESPONSIVE DESIGN */
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+}
+
+@media (max-width: 700px) {
+
+    body {
+        overflow: hidden;
+    }
+
+    .app-container {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100vh;
+        height: 100dvh;
+        overflow: hidden;
+    }
+
+    /* SIDEBAR */
+    .sidebar {
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        width: min(280px, 85vw);
+        height: 100%;
+        z-index: 100;
+        transform: translateX(-100%);
+        transition: transform 0.3s ease;
+        box-shadow: 10px 0 35px rgba(0,0,0,0.4);
+    }
+
+    .sidebar.active {
+        transform: translateX(0);
+    }
+
+    /* MAIN AREA */
+    .main-area {
+        width: 100%;
+        min-width: 0;
+        height: 100%;
+        min-height: 0;
+        overflow: hidden;
+    }
+
+    /* TOPBAR */
+    .topbar {
+        flex: 0 0 55px;
+        height: 55px;
+        padding: 0 14px;
+    }
+
+    .menu-btn {
+        display: block;
+        font-size: 23px;
+        padding: 5px;
+    }
+
+    .mobile-brand {
+        display: block;
+        font-family: 'Outfit', sans-serif;
+        font-size: 19px;
+        letter-spacing: 2px;
+    }
+
+    .status {
+        font-size: 10px;
+    }
+
+    /* CHAT AREA */
+    .chat-area {
+        flex: 1 1 0;
+        min-height: 0;
+        overflow-y: auto;
+        overflow-x: hidden;
+        padding: 12px 12px;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    /* WELCOME */
+    .welcome-screen {
+        width: 100%;
+        margin: 25px auto 20px;
+    }
+
+    .welcome-small {
+        font-size: 9px;
+        letter-spacing: 2px;
+        margin-bottom: 13px;
+    }
+
+    .welcome-screen h1 {
+        font-size: clamp(30px, 9vw, 40px);
+        line-height: 1.15;
+    }
+
+    .welcome-description {
+        font-size: 12px;
+        line-height: 1.6;
+        margin: 14px auto 22px;
+        padding: 0 5px;
+    }
+
+    /* SUGGESTIONS */
+    .suggestions {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+        width: 100%;
+    }
+
+    .suggestion {
+        min-width: 0;
+        padding: 12px 9px;
+        gap: 8px;
+        border-radius: 12px;
+    }
+
+    .suggestion > span {
+        font-size: 19px;
+        flex-shrink: 0;
+    }
+
+    .suggestion strong {
+        font-size: 11px;
+    }
+
+    .suggestion small {
+        font-size: 9px;
+        line-height: 1.4;
+    }
+
+    /* MESSAGES */
+    .messages {
+        width: 100%;
+        max-width: 100%;
+        gap: 15px;
+    }
+
+    .user-message {
+        max-width: 88%;
+        font-size: 13px;
+        padding: 8px 11px;
+        overflow-wrap: anywhere;
+    }
+
+    .bot-message {
+        max-width: 96%;
+        font-size: 13px;
+        padding: 10px 12px;
+        overflow-wrap: anywhere;
+    }
+
+    .ifrix-markdown p {
+        font-size: 12px;
+        line-height: 1.6;
+    }
+
+    /* INPUT AREA */
+    .input-section {
+        flex: 0 0 auto;
+        width: 100%;
+        max-width: 100%;
+        margin: 0;
+        padding: 9px 10px;
+        padding-bottom: max(9px, env(safe-area-inset-bottom));
+        background: #080509;
+    }
+
+    .input-box {
+        gap: 7px;
+        padding: 7px 9px;
+        border-radius: 16px;
+    }
+
+    #messageInput {
+        font-size: 13px;
+        height: 36px;
+        min-height: 36px;
+    }
+
+    .action-buttons {
+        gap: 6px;
+    }
+
+    .icon-btn,
+    .send-btn {
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+    }
+
+    .send-btn {
+        font-size: 20px;
+    }
+
+    .footer-note {
+        font-size: 9px;
+        margin-top: 7px;
+    }
+}
+
+/* SMALL PHONES */
+@media (max-width: 380px) {
+
+    .welcome-screen h1 {
+        font-size: 29px;
+    }
+
+    .suggestion {
+        padding: 10px 7px;
+    }
+
+    .suggestion strong {
+        font-size: 10px;
+    }
+
+    .input-section {
+        padding-left: 7px;
+        padding-right: 7px;
+    }
+}
