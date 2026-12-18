@@ -1045,3 +1045,35 @@ body {
         place-items: center;
     }
 }
+
+/* IFRIX Voice & Send Button Alignment */
+
+.action-buttons {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.action-buttons .icon-btn,
+.action-buttons .send-btn {
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    margin: 0;
+    border-radius: 14px;
+}
+
+.action-buttons .icon-btn svg {
+    width: 23px;
+    height: 23px;
+}
+
+.action-buttons .send-btn {
+    font-size: 29px;
+}
