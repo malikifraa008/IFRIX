@@ -565,3 +565,14 @@ button {
         font-size: 9px;
     }
 }
+@media (max-width: 700px) {
+    .welcome-screen {
+        margin-top: 10px;
+        margin-bottom: 10px;
+    }
+
+    .chat-area {
+        padding-top: 5px;
+        padding-bottom: 5px;
+    }
+}
