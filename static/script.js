@@ -11,42 +11,54 @@ const menuBtn = document.getElementById("menuBtn");
 const sidebar = document.getElementById("sidebar");
 
 
+// ========================================
 // MARKDOWN STYLING
+// ========================================
 
 const markdownStyle = document.createElement("style");
 
 markdownStyle.textContent = `
     .ifrix-markdown {
+        width: 100%;
+        min-width: 0;
         white-space: normal;
-        overflow-wrap: anywhere;
-        line-height: 1.5;
-        font-size: 13px;
+        overflow-wrap: break-word;
+        word-break: normal;
+        line-height: 1.65;
+        font-size: 14px;
     }
 
     .ifrix-markdown p {
-        margin: 5px 0;
-        font-size: 13px;
+        margin: 7px 0;
+        font-size: 14px;
     }
 
-    .ifrix-markdown p:first-child { margin-top: 0; }
-    .ifrix-markdown p:last-child { margin-bottom: 0; }
+    .ifrix-markdown p:first-child {
+        margin-top: 0;
+    }
+
+    .ifrix-markdown p:last-child {
+        margin-bottom: 0;
+    }
 
     .ifrix-markdown h1,
     .ifrix-markdown h2,
     .ifrix-markdown h3,
     .ifrix-markdown h4 {
         color: #FF8AC8;
-        margin: 12px 0 6px;
-        line-height: 1.35;
+        margin: 16px 0 8px;
+        line-height: 1.4;
     }
 
     .ifrix-markdown ul,
     .ifrix-markdown ol {
-        padding-left: 20px;
-        margin: 7px 0;
+        padding-left: 22px;
+        margin: 9px 0;
     }
 
-    .ifrix-markdown li { margin: 3px 0; }
+    .ifrix-markdown li {
+        margin: 5px 0;
+    }
 
     .ifrix-markdown strong {
         color: #FF9BD1;
@@ -55,18 +67,20 @@ markdownStyle.textContent = `
 
     .ifrix-markdown blockquote {
         border-left: 3px solid #F52B9B;
-        padding-left: 10px;
-        margin: 9px 0;
+        padding-left: 12px;
+        margin: 12px 0;
         color: #D8B8CD;
     }
 
     .ifrix-markdown pre {
         background: #171017;
         border: 1px solid #493044;
-        border-radius: 10px;
-        padding: 11px;
-        margin: 9px 0;
+        border-radius: 12px;
+        padding: 13px;
+        margin: 12px 0;
+        max-width: 100%;
         overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
     }
 
     .ifrix-markdown pre code {
@@ -85,19 +99,42 @@ markdownStyle.textContent = `
         font-size: 0.9em;
     }
 
-    .ifrix-markdown table {
-        border-collapse: collapse;
-        width: 100%;
-        margin: 9px 0;
+    .ifrix-markdown .table-scroll {
         display: block;
+        width: 100%;
+        max-width: 100%;
         overflow-x: auto;
+        overflow-y: hidden;
+        margin: 14px 0;
+        border: 1px solid rgba(255, 105, 190, 0.18);
+        border-radius: 12px;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: thin;
+        scrollbar-color: #A90067 #1B101B;
+    }
+
+    .ifrix-markdown table {
+        display: table;
+        width: max-content;
+        min-width: 100%;
+        border-collapse: collapse;
+        table-layout: auto;
+        margin: 0;
+        font-size: 13px;
     }
 
     .ifrix-markdown th,
     .ifrix-markdown td {
         border: 1px solid #493044;
-        padding: 7px 9px;
+        min-width: 105px;
+        max-width: 280px;
+        padding: 11px 13px;
         text-align: left;
+        vertical-align: top;
+        line-height: 1.55;
+        white-space: normal;
+        word-break: normal;
+        overflow-wrap: break-word;
     }
 
     .ifrix-markdown th {
@@ -113,16 +150,38 @@ markdownStyle.textContent = `
     .ifrix-markdown hr {
         border: none;
         border-top: 1px solid #493044;
-        margin: 12px 0;
+        margin: 14px 0;
     }
 
-    @media (max-width: 600px) {
+    .ifrix-markdown img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    @media (max-width: 700px) {
         .ifrix-markdown {
-            font-size: 12.5px;
+            font-size: 14px;
+            line-height: 1.65;
         }
 
-        .ifrix-markdown p {
-            font-size: 12.5px;
+        .ifrix-markdown p,
+        .ifrix-markdown li {
+            font-size: 14px;
+        }
+
+        .ifrix-markdown th,
+        .ifrix-markdown td {
+            min-width: 120px;
+            max-width: 240px;
+            padding: 10px 12px;
+        }
+    }
+
+    @media (max-width: 380px) {
+        .ifrix-markdown th,
+        .ifrix-markdown td {
+            min-width: 110px;
+            padding: 9px 10px;
         }
     }
 `;
@@ -130,20 +189,38 @@ markdownStyle.textContent = `
 document.head.appendChild(markdownStyle);
 
 
+// ========================================
 // MARKDOWN RENDER FUNCTION
+// ========================================
 
 function renderMarkdown(element, content) {
     if (window.marked && window.DOMPurify) {
         const html = window.marked.parse(content || "");
+
         element.innerHTML = window.DOMPurify.sanitize(html);
         element.classList.add("ifrix-markdown");
+
+        element.querySelectorAll("table").forEach(table => {
+            if (table.parentElement.classList.contains("table-scroll")) {
+                return;
+            }
+
+            const tableWrapper = document.createElement("div");
+            tableWrapper.className = "table-scroll";
+
+            table.parentNode.insertBefore(tableWrapper, table);
+            tableWrapper.appendChild(table);
+        });
+
     } else {
         element.textContent = content || "";
     }
 }
 
 
+// ========================================
 // VOICE INPUT
+// ========================================
 
 const SpeechRecognition =
     window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -167,6 +244,7 @@ if (SpeechRecognition) {
 
     recognition.onresult = (event) => {
         const spokenText = event.results[0][0].transcript;
+
         messageInput.value +=
             (messageInput.value ? " " : "") + spokenText;
     };
@@ -201,7 +279,9 @@ voiceBtn.addEventListener("click", () => {
 });
 
 
+// ========================================
 // TEXT TO SPEECH
+// ========================================
 
 let currentUtterance = null;
 let currentSpeakButton = null;
@@ -268,7 +348,9 @@ function speakResponse(text, button) {
 }
 
 
+// ========================================
 // CHAT STORAGE
+// ========================================
 
 let chats = JSON.parse(localStorage.getItem("ifrix_chats")) || [];
 let currentChatId = null;
@@ -279,7 +361,9 @@ function saveChats() {
 }
 
 
+// ========================================
 // NEW CHAT
+// ========================================
 
 function createNewChat() {
     stopSpeaking();
@@ -299,7 +383,9 @@ function createNewChat() {
 }
 
 
+// ========================================
 // EDIT MESSAGE
+// ========================================
 
 function editMessage(index) {
     if (isLoading) return;
@@ -332,7 +418,9 @@ function editMessage(index) {
 }
 
 
+// ========================================
 // RENDER MESSAGES
+// ========================================
 
 function renderMessages() {
     messages.innerHTML = "";
@@ -353,24 +441,35 @@ function renderMessages() {
             display: flex;
             flex-direction: column;
             align-items: ${msg.role === "user" ? "flex-end" : "flex-start"};
-            margin: 12px 0;
+            margin: 16px 0;
+            width: 100%;
+            min-width: 0;
             max-width: 100%;
         `;
 
         const bubble = document.createElement("div");
 
         bubble.style.cssText = `
-            padding: 8px 13px;
-            border-radius: 16px;
-            max-width: 75%;
+            width: ${msg.role === "user" ? "auto" : "100%"};
+            max-width: ${msg.role === "user" ? "88%" : "100%"};
+            min-width: 0;
+            padding: ${msg.role === "user" ? "9px 13px" : "2px 0"};
+            border-radius: ${msg.role === "user" ? "18px 18px 5px 18px" : "0"};
             white-space: ${msg.role === "user" ? "pre-wrap" : "normal"};
-            overflow-wrap: anywhere;
-            line-height: 1.5;
-            font-size: 13px;
+            overflow-wrap: break-word;
+            word-break: normal;
+            line-height: 1.6;
+            font-size: 14px;
             color: #FFFFFF;
-            background: ${msg.role === "user" ? "#C21875" : "#080808"};
-            box-shadow: 0 3px 10px rgba(0,0,0,0.25);
-            border: 1px solid ${msg.role === "user" ? "#E83E9B" : "#292029"};
+            background: ${msg.role === "user"
+                ? "linear-gradient(135deg, #D91B83, #A90067)"
+                : "transparent"};
+            box-shadow: ${msg.role === "user"
+                ? "0 3px 12px rgba(245,43,155,0.12)"
+                : "none"};
+            border: ${msg.role === "user"
+                ? "1px solid rgba(255,105,190,0.25)"
+                : "none"};
         `;
 
         if (msg.role === "assistant") {
@@ -415,7 +514,7 @@ function renderMessages() {
             actionRow.style.cssText = `
                 display: flex;
                 gap: 8px;
-                margin-top: 8px;
+                margin-top: 10px;
                 flex-wrap: wrap;
             `;
 
@@ -508,7 +607,9 @@ function renderMessages() {
 }
 
 
+// ========================================
 // REGENERATE RESPONSE
+// ========================================
 
 async function regenerateResponse(assistantIndex) {
     if (isLoading) return;
@@ -570,7 +671,9 @@ async function regenerateResponse(assistantIndex) {
 }
 
 
+// ========================================
 // CHAT LIST
+// ========================================
 
 function renderChatList() {
     chatList.innerHTML = "";
@@ -589,7 +692,9 @@ function renderChatList() {
             cursor: pointer;
             font-size: 13px;
             position: relative;
-            background: ${currentChatId === chat.id ? "rgba(245,43,155,0.12)" : "transparent"};
+            background: ${currentChatId === chat.id
+                ? "rgba(245,43,155,0.12)"
+                : "transparent"};
         `;
 
         const title = document.createElement("span");
@@ -726,7 +831,9 @@ function renderChatList() {
 }
 
 
+// ========================================
 // CLOSE DROPDOWN
+// ========================================
 
 document.addEventListener("click", () => {
     document.querySelectorAll(".chat-dropdown").forEach(menu => {
@@ -735,7 +842,9 @@ document.addEventListener("click", () => {
 });
 
 
+// ========================================
 // OPEN CHAT
+// ========================================
 
 function openChat(id) {
     stopSpeaking();
@@ -749,7 +858,9 @@ function openChat(id) {
 }
 
 
+// ========================================
 // SEND MESSAGE
+// ========================================
 
 async function sendMessage() {
     const text = messageInput.value.trim();
@@ -824,7 +935,9 @@ async function sendMessage() {
 }
 
 
+// ========================================
 // EVENT LISTENERS
+// ========================================
 
 sendBtn.addEventListener("click", sendMessage);
 
@@ -838,7 +951,9 @@ messageInput.addEventListener("keydown", event => {
 newChatBtn.addEventListener("click", createNewChat);
 
 
+// ========================================
 // MOBILE SIDEBAR TOGGLE
+// ========================================
 
 menuBtn.addEventListener("click", (event) => {
     event.stopPropagation();
@@ -869,7 +984,9 @@ document.addEventListener("keydown", (event) => {
 });
 
 
+// ========================================
 // SUGGESTION BUTTONS
+// ========================================
 
 document.querySelectorAll(".suggestion").forEach(button => {
     button.addEventListener("click", () => {
@@ -879,6 +996,8 @@ document.querySelectorAll(".suggestion").forEach(button => {
 });
 
 
+// ========================================
 // INITIALIZE
+// ========================================
 
 renderChatList();

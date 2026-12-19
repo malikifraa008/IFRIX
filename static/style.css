@@ -1077,3 +1077,143 @@ body {
 .action-buttons .send-btn {
     font-size: 29px;
 }
+
+
+/* =========================================
+   IFRIX — CLEAN CHATGPT-STYLE RESPONSIVE UI
+   ========================================= */
+
+/* Keep the conversation centered and readable on desktop. */
+.chat-area {
+    min-width: 0;
+    scrollbar-gutter: stable;
+}
+
+.messages {
+    width: 100%;
+    max-width: 820px;
+    min-width: 0;
+    margin: 0 auto;
+}
+
+/* Avoid forcing normal words to break into tiny pieces. */
+.ifrix-markdown,
+.ifrix-markdown p,
+.ifrix-markdown li,
+.bot-message,
+.user-message {
+    min-width: 0;
+    word-break: normal;
+    overflow-wrap: break-word;
+}
+
+/* Tables get their natural column width.
+   Only the table wrapper scrolls when the screen is too narrow. */
+.ifrix-markdown .table-scroll {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    margin: 14px 0;
+    border: 1px solid rgba(255, 105, 190, 0.18);
+    border-radius: 12px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: #A90067 #1B101B;
+}
+
+.ifrix-markdown table {
+    display: table;
+    width: max-content;
+    min-width: 100%;
+    max-width: none;
+    border-collapse: collapse;
+    table-layout: auto;
+    margin: 0;
+    overflow: visible;
+    font-size: 13px;
+}
+
+.ifrix-markdown th,
+.ifrix-markdown td {
+    min-width: 105px;
+    max-width: 280px;
+    padding: 11px 13px;
+    line-height: 1.55;
+    vertical-align: top;
+    white-space: normal;
+    word-break: normal;
+    overflow-wrap: break-word;
+}
+
+.ifrix-markdown th {
+    position: sticky;
+    top: 0;
+    background: #32152B;
+    font-weight: 700;
+}
+
+.ifrix-markdown pre {
+    max-width: 100%;
+    white-space: pre;
+    overflow-x: auto;
+}
+
+.ifrix-markdown img,
+.ifrix-markdown video {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Mobile layout */
+@media (max-width: 700px) {
+    .chat-area {
+        padding: 14px 14px;
+    }
+
+    .messages {
+        width: 100%;
+        max-width: 100%;
+        gap: 18px;
+    }
+
+    .input-section {
+        max-width: 100%;
+    }
+
+    .ifrix-markdown {
+        font-size: 14px;
+        line-height: 1.65;
+    }
+
+    .ifrix-markdown p,
+    .ifrix-markdown li {
+        font-size: 14px;
+        line-height: 1.65;
+    }
+
+    .ifrix-markdown table {
+        font-size: 13px;
+    }
+
+    .ifrix-markdown th,
+    .ifrix-markdown td {
+        min-width: 120px;
+        max-width: 240px;
+        padding: 10px 12px;
+    }
+}
+
+@media (max-width: 380px) {
+    .chat-area {
+        padding-left: 11px;
+        padding-right: 11px;
+    }
+
+    .ifrix-markdown th,
+    .ifrix-markdown td {
+        min-width: 110px;
+        padding: 9px 10px;
+    }
+}
