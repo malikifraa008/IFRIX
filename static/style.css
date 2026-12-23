@@ -39,7 +39,7 @@ button {
     overflow: hidden;
 }
 
-/* SIDEBAR */
+
 
 .sidebar {
     width: 275px;
@@ -148,7 +148,7 @@ button {
     margin-top: 4px;
 }
 
-/* MAIN */
+
 
 .main-area {
     flex: 1;
@@ -238,7 +238,6 @@ button {
     font-size: 14px;
 }
 
-/* SUGGESTIONS */
 
 .suggestions {
     display: grid;
@@ -294,7 +293,7 @@ button {
 }
 
 
-/* CHAT MESSAGES */
+
 
 .messages {
     max-width: 760px;
@@ -304,7 +303,7 @@ button {
     gap: 22px;
 }
 
-/* USER MESSAGE */
+
 .user-message {
     align-self: flex-end;
     max-width: 75%;
@@ -317,7 +316,7 @@ button {
     box-shadow: 0 5px 20px rgba(245,43,155,0.18);
 }
 
-/* IFRIX MESSAGE */
+
 .bot-message {
     align-self: flex-start;
     max-width: 85%;
@@ -330,7 +329,6 @@ button {
     line-height: 1.5;
     box-shadow: 0 5px 20px rgba(0,0,0,0.15);
 }
-/* MOBILE */
 @media (max-width: 700px) {
     .user-message {
         max-width: 88%;
@@ -350,7 +348,7 @@ button {
     margin: 3px 0;
 }
 
-/* INPUT */
+
 
 .input-section {
     padding: 15px 20px 12px;
@@ -430,8 +428,6 @@ button {
     margin-top: 13px;
 }
 
-/* RESPONSIVE */
-
 @media (max-width: 700px) {
     .sidebar {
         position: fixed;
@@ -484,7 +480,6 @@ button {
     }
 }
 
-/* MOBILE SCREEN FIX */
 @media (max-width: 700px) {
 
     .app-container {
@@ -576,8 +571,6 @@ button {
         padding-bottom: 5px;
     }
 }
-/* FINAL MOBILE LAYOUT FIX */
-
 html,
 body {
     width: 100%;
@@ -644,10 +637,6 @@ body {
     }
 }    
 
-
-
-/* COMPLETE MOBILE RESPONSIVE DESIGN */
-
 html,
 body {
     width: 100%;
@@ -669,7 +658,7 @@ body {
         overflow: hidden;
     }
 
-    /* SIDEBAR */
+  
     .sidebar {
         position: fixed;
         top: 0;
@@ -687,7 +676,7 @@ body {
         transform: translateX(0);
     }
 
-    /* MAIN AREA */
+   
     .main-area {
         width: 100%;
         min-width: 0;
@@ -696,7 +685,7 @@ body {
         overflow: hidden;
     }
 
-    /* TOPBAR */
+  
     .topbar {
         flex: 0 0 55px;
         height: 55px;
@@ -720,7 +709,6 @@ body {
         font-size: 10px;
     }
 
-    /* CHAT AREA */
     .chat-area {
         flex: 1 1 0;
         min-height: 0;
@@ -730,7 +718,7 @@ body {
         -webkit-overflow-scrolling: touch;
     }
 
-    /* WELCOME */
+   
     .welcome-screen {
         width: 100%;
         margin: 25px auto 20px;
@@ -754,7 +742,6 @@ body {
         padding: 0 5px;
     }
 
-    /* SUGGESTIONS */
     .suggestions {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 9px;
@@ -782,7 +769,7 @@ body {
         line-height: 1.4;
     }
 
-    /* MESSAGES */
+  
     .messages {
         width: 100%;
         max-width: 100%;
@@ -852,7 +839,7 @@ body {
     }
 }
 
-/* SMALL PHONES */
+
 @media (max-width: 380px) {
 
     .welcome-screen h1 {
@@ -873,7 +860,6 @@ body {
     }
 }
 
-/* FINAL MOBILE FIX */
 @media (max-width: 700px) {
 
     html, body {
@@ -989,7 +975,6 @@ body {
     }
 }
 
-/* IFRIX MOBILE FINAL OVERRIDE */
 
 @media (max-width: 700px) {
 
@@ -1046,7 +1031,6 @@ body {
     }
 }
 
-/* IFRIX Voice & Send Button Alignment */
 
 .action-buttons {
     display: flex;
@@ -1078,10 +1062,6 @@ body {
     font-size: 29px;
 }
 
-
-/* =========================================
-   IFRIX — CLEAN CHATGPT-STYLE RESPONSIVE UI
-   ========================================= */
 
 /* Keep the conversation centered and readable on desktop. */
 .chat-area {
@@ -1215,5 +1195,188 @@ body {
     .ifrix-markdown td {
         min-width: 110px;
         padding: 9px 10px;
+    }
+}
+
+
+
+/* Smaller Voice and Send Buttons */
+.action-buttons .icon-btn,
+.action-buttons .send-btn {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    border-radius: 12px;
+}
+
+.action-buttons .icon-btn svg {
+    width: 20px;
+    height: 20px;
+}
+
+.action-buttons .send-btn {
+    font-size: 24px;
+}
+
+.attach-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.attach-btn {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #49152F, #81104F);
+    color: white;
+    font-size: 27px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.25s ease;
+}
+
+.attach-btn:hover {
+    background: linear-gradient(135deg, #F52B9B, #A90067);
+    box-shadow: 0 0 15px rgba(245,43,155,0.25);
+}
+
+/* ATTACHMENT MENU */
+
+.attach-menu {
+    display: none;
+    position: absolute;
+    bottom: 52px;
+    left: 0;
+    width: 155px;
+    padding: 7px;
+    background: #1B101B;
+    border: 1px solid rgba(245,43,155,0.3);
+    border-radius: 13px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+    z-index: 50;
+}
+
+.attach-menu.active {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.attach-menu button {
+    width: 100%;
+    padding: 11px;
+    border-radius: 9px;
+    background: transparent;
+    color: #FFF7FC;
+    text-align: left;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.attach-menu button:hover {
+    background: rgba(245,43,155,0.15);
+}
+
+/* ATTACHMENT PREVIEW */
+
+.attachment-preview {
+    display: none;
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 9px;
+    padding: 5px 0;
+}
+
+.attachment-preview:not(:empty) {
+    display: flex;
+}
+
+.attachment-item {
+    position: relative;
+    width: 75px;
+    height: 75px;
+    border: 1px solid rgba(245,43,155,0.35);
+    border-radius: 11px;
+    overflow: hidden;
+    background: #2A1426;
+}
+
+.attachment-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.attachment-item .file-icon {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: #FFF7FC;
+    font-size: 23px;
+}
+
+.attachment-item .file-name {
+    font-size: 9px;
+    max-width: 65px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.attachment-remove {
+    position: absolute;
+    top: 3px;
+    right: 3px;
+    width: 19px;
+    height: 19px;
+    border-radius: 50%;
+    background: #A90067;
+    color: white;
+    font-size: 13px;
+    display: grid;
+    place-items: center;
+    z-index: 2;
+}
+
+/* INPUT BOX WITH PREVIEW */
+
+.input-box {
+    flex-wrap: wrap;
+}
+
+#messageInput {
+    flex: 1 1 180px;
+}
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+    .attach-btn {
+        width: 36px;
+        height: 36px;
+        min-width: 36px;
+        font-size: 24px;
+    }
+
+    .attach-menu {
+        bottom: 47px;
+        width: 145px;
+    }
+
+    .attachment-item {
+        width: 62px;
+        height: 62px;
+    }
+
+    .input-box {
+        gap: 7px;
     }
 }

@@ -10,10 +10,16 @@ const newChatBtn = document.getElementById("newChatBtn");
 const menuBtn = document.getElementById("menuBtn");
 const sidebar = document.getElementById("sidebar");
 
+const attachBtn = document.getElementById("attachBtn");
+const attachMenu = document.getElementById("attachMenu");
+const photoOption = document.getElementById("photoOption");
+const fileOption = document.getElementById("fileOption");
+const photoInput = document.getElementById("photoInput");
+const fileInput = document.getElementById("fileInput");
+const attachmentPreview = document.getElementById("attachmentPreview");
 
-// ========================================
-// MARKDOWN STYLING
-// ========================================
+let pendingFiles = [];
+let attachmentUrls = [];
 
 const markdownStyle = document.createElement("style");
 
@@ -33,13 +39,8 @@ markdownStyle.textContent = `
         font-size: 14px;
     }
 
-    .ifrix-markdown p:first-child {
-        margin-top: 0;
-    }
-
-    .ifrix-markdown p:last-child {
-        margin-bottom: 0;
-    }
+    .ifrix-markdown p:first-child { margin-top: 0; }
+    .ifrix-markdown p:last-child { margin-bottom: 0; }
 
     .ifrix-markdown h1,
     .ifrix-markdown h2,
@@ -56,9 +57,7 @@ markdownStyle.textContent = `
         margin: 9px 0;
     }
 
-    .ifrix-markdown li {
-        margin: 5px 0;
-    }
+    .ifrix-markdown li { margin: 5px 0; }
 
     .ifrix-markdown strong {
         color: #FF9BD1;
@@ -188,11 +187,6 @@ markdownStyle.textContent = `
 
 document.head.appendChild(markdownStyle);
 
-
-// ========================================
-// MARKDOWN RENDER FUNCTION
-// ========================================
-
 function renderMarkdown(element, content) {
     if (window.marked && window.DOMPurify) {
         const html = window.marked.parse(content || "");
@@ -211,16 +205,10 @@ function renderMarkdown(element, content) {
             table.parentNode.insertBefore(tableWrapper, table);
             tableWrapper.appendChild(table);
         });
-
     } else {
         element.textContent = content || "";
     }
 }
-
-
-// ========================================
-// VOICE INPUT
-// ========================================
 
 const SpeechRecognition =
     window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -242,14 +230,14 @@ if (SpeechRecognition) {
         voiceBtn.title = "Listening...";
     };
 
-    recognition.onresult = (event) => {
+    recognition.onresult = event => {
         const spokenText = event.results[0][0].transcript;
 
         messageInput.value +=
             (messageInput.value ? " " : "") + spokenText;
     };
 
-    recognition.onerror = (event) => {
+    recognition.onerror = event => {
         console.log("Voice error:", event.error);
         alert("Voice input error: " + event.error);
     };
@@ -260,7 +248,6 @@ if (SpeechRecognition) {
         voiceBtn.style.color = "";
         voiceBtn.title = "Voice input";
     };
-
 } else {
     voiceBtn.title = "Speech recognition not supported";
 }
@@ -278,11 +265,6 @@ voiceBtn.addEventListener("click", () => {
     }
 });
 
-
-// ========================================
-// TEXT TO SPEECH
-// ========================================
-
 let currentUtterance = null;
 let currentSpeakButton = null;
 
@@ -292,7 +274,7 @@ function stopSpeaking() {
     }
 
     if (currentSpeakButton) {
-        currentSpeakButton.textContent = "🔊 Speak";
+        currentSpeakButton.textContent = " Speak";
     }
 
     currentUtterance = null;
@@ -330,7 +312,7 @@ function speakResponse(text, button) {
 
     utterance.onend = () => {
         if (currentSpeakButton === button) {
-            button.textContent = "🔊 Speak";
+            button.textContent = " Speak";
             currentSpeakButton = null;
             currentUtterance = null;
         }
@@ -338,7 +320,7 @@ function speakResponse(text, button) {
 
     utterance.onerror = () => {
         if (currentSpeakButton === button) {
-            button.textContent = "🔊 Speak";
+            button.textContent = " Speak";
             currentSpeakButton = null;
             currentUtterance = null;
         }
@@ -347,11 +329,6 @@ function speakResponse(text, button) {
     window.speechSynthesis.speak(utterance);
 }
 
-
-// ========================================
-// CHAT STORAGE
-// ========================================
-
 let chats = JSON.parse(localStorage.getItem("ifrix_chats")) || [];
 let currentChatId = null;
 let isLoading = false;
@@ -359,11 +336,6 @@ let isLoading = false;
 function saveChats() {
     localStorage.setItem("ifrix_chats", JSON.stringify(chats));
 }
-
-
-// ========================================
-// NEW CHAT
-// ========================================
 
 function createNewChat() {
     stopSpeaking();
@@ -381,11 +353,6 @@ function createNewChat() {
     renderChatList();
     messageInput.focus();
 }
-
-
-// ========================================
-// EDIT MESSAGE
-// ========================================
 
 function editMessage(index) {
     if (isLoading) return;
@@ -416,11 +383,6 @@ function editMessage(index) {
 
     sendMessage();
 }
-
-
-// ========================================
-// RENDER MESSAGES
-// ========================================
 
 function renderMessages() {
     messages.innerHTML = "";
@@ -475,13 +437,31 @@ function renderMessages() {
         if (msg.role === "assistant") {
             renderMarkdown(bubble, msg.content);
         } else {
-            bubble.textContent = msg.content;
+            bubble.textContent = msg.content || "";
+
+            if (msg.attachments && msg.attachments.length) {
+                const attachmentList = document.createElement("div");
+
+                attachmentList.style.cssText = `
+                    display: flex;
+                    flex-direction: column;
+                    gap: 5px;
+                    margin-top: 7px;
+                    font-size: 12px;
+                    color: #FFE0F1;
+                `;
+
+                msg.attachments.forEach(file => {
+                    const fileLabel = document.createElement("div");
+                    fileLabel.textContent = "📎 " + file.name;
+                    attachmentList.appendChild(fileLabel);
+                });
+
+                bubble.appendChild(attachmentList);
+            }
         }
 
         wrapper.appendChild(bubble);
-
-
-        // EDIT USER MESSAGE
 
         if (msg.role === "user") {
             const editBtn = document.createElement("button");
@@ -505,9 +485,6 @@ function renderMessages() {
             wrapper.appendChild(editBtn);
         }
 
-
-        // AI MESSAGE ACTIONS
-
         if (msg.role === "assistant") {
             const actionRow = document.createElement("div");
 
@@ -517,9 +494,6 @@ function renderMessages() {
                 margin-top: 10px;
                 flex-wrap: wrap;
             `;
-
-
-            // COPY BUTTON
 
             const copyBtn = document.createElement("button");
 
@@ -544,16 +518,12 @@ function renderMessages() {
                     setTimeout(() => {
                         copyBtn.textContent = "Copy";
                     }, 1500);
-
                 } catch (error) {
                     alert("Unable to copy. Please try again.");
                 }
             };
 
             actionRow.appendChild(copyBtn);
-
-
-            // SPEAK BUTTON
 
             const speakBtn = document.createElement("button");
 
@@ -575,9 +545,6 @@ function renderMessages() {
 
             actionRow.appendChild(speakBtn);
 
-
-            // REGENERATE BUTTON
-
             const regenerateBtn = document.createElement("button");
 
             regenerateBtn.textContent = "↻ Regenerate";
@@ -596,7 +563,6 @@ function renderMessages() {
             regenerateBtn.onclick = () => regenerateResponse(index);
 
             actionRow.appendChild(regenerateBtn);
-
             wrapper.appendChild(actionRow);
         }
 
@@ -605,11 +571,6 @@ function renderMessages() {
 
     messages.scrollTop = messages.scrollHeight;
 }
-
-
-// ========================================
-// REGENERATE RESPONSE
-// ========================================
 
 async function regenerateResponse(assistantIndex) {
     if (isLoading) return;
@@ -658,7 +619,6 @@ async function regenerateResponse(assistantIndex) {
         chat.messages[assistantIndex].content = data.reply;
 
         saveChats();
-
     } catch (error) {
         alert("Regenerate failed: " + error.message);
     }
@@ -669,11 +629,6 @@ async function regenerateResponse(assistantIndex) {
     renderMessages();
     renderChatList();
 }
-
-
-// ========================================
-// CHAT LIST
-// ========================================
 
 function renderChatList() {
     chatList.innerHTML = "";
@@ -830,21 +785,11 @@ function renderChatList() {
     });
 }
 
-
-// ========================================
-// CLOSE DROPDOWN
-// ========================================
-
 document.addEventListener("click", () => {
     document.querySelectorAll(".chat-dropdown").forEach(menu => {
         menu.style.display = "none";
     });
 });
-
-
-// ========================================
-// OPEN CHAT
-// ========================================
 
 function openChat(id) {
     stopSpeaking();
@@ -857,32 +802,151 @@ function openChat(id) {
     sidebar.classList.remove("active");
 }
 
+function renderAttachmentPreview() {
+    attachmentUrls.forEach(url => URL.revokeObjectURL(url));
+    attachmentUrls = [];
 
-// ========================================
-// SEND MESSAGE
-// ========================================
+    attachmentPreview.innerHTML = "";
+
+    pendingFiles.forEach((file, index) => {
+        const item = document.createElement("div");
+        item.className = "attachment-item";
+
+        if (file.type.startsWith("image/")) {
+            const image = document.createElement("img");
+            const url = URL.createObjectURL(file);
+
+            attachmentUrls.push(url);
+
+            image.src = url;
+            image.alt = file.name;
+
+            item.appendChild(image);
+        } else {
+            const fileIcon = document.createElement("div");
+            fileIcon.className = "file-icon";
+
+            const icon = document.createElement("span");
+            icon.textContent = file.type === "application/pdf" ? "📄" : "📁";
+
+            const name = document.createElement("span");
+            name.className = "file-name";
+            name.textContent = file.name;
+
+            fileIcon.append(icon, name);
+            item.appendChild(fileIcon);
+        }
+
+        const removeBtn = document.createElement("button");
+        removeBtn.className = "attachment-remove";
+        removeBtn.type = "button";
+        removeBtn.textContent = "×";
+
+        removeBtn.addEventListener("click", () => {
+            pendingFiles.splice(index, 1);
+            renderAttachmentPreview();
+        });
+
+        item.appendChild(removeBtn);
+        attachmentPreview.appendChild(item);
+    });
+}
+
+function addAttachments(files) {
+    const allowedTypes = [
+        "image/jpeg",
+        "image/png",
+        "image/webp",
+        "image/gif",
+        "application/pdf",
+        "text/plain",
+        "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+    ];
+
+    Array.from(files).forEach(file => {
+        if (!allowedTypes.includes(file.type)) {
+            alert("This file type is not supported.");
+            return;
+        }
+
+        if (file.size > 10 * 1024 * 1024) {
+            alert("Each file must be smaller than 10 MB.");
+            return;
+        }
+
+        if (pendingFiles.length >= 5) {
+            alert("You can attach up to 5 files.");
+            return;
+        }
+
+        pendingFiles.push(file);
+    });
+
+    renderAttachmentPreview();
+}
+
+attachBtn.addEventListener("click", event => {
+    event.stopPropagation();
+    attachMenu.classList.toggle("active");
+});
+
+photoOption.addEventListener("click", () => {
+    attachMenu.classList.remove("active");
+    photoInput.click();
+});
+
+fileOption.addEventListener("click", () => {
+    attachMenu.classList.remove("active");
+    fileInput.click();
+});
+
+document.addEventListener("click", event => {
+    if (
+        !attachMenu.contains(event.target) &&
+        !attachBtn.contains(event.target)
+    ) {
+        attachMenu.classList.remove("active");
+    }
+});
+
+photoInput.addEventListener("change", () => {
+    addAttachments(photoInput.files);
+    photoInput.value = "";
+});
+
+fileInput.addEventListener("change", () => {
+    addAttachments(fileInput.files);
+    fileInput.value = "";
+});
 
 async function sendMessage() {
     const text = messageInput.value.trim();
 
-    if (!text || isLoading) return;
+    if ((!text && pendingFiles.length === 0) || isLoading) return;
 
     stopSpeaking();
 
     if (!currentChatId) createNewChat();
 
     const chat = chats.find(c => c.id === currentChatId);
+    const selectedFiles = [...pendingFiles];
 
     chat.messages.push({
         role: "user",
-        content: text
+        content: text,
+        attachments: selectedFiles.map(file => ({
+            name: file.name,
+            type: file.type
+        }))
     });
 
     if (chat.messages.length === 1) {
-        chat.title = text.slice(0, 30);
+        chat.title = (text || selectedFiles[0].name).slice(0, 30);
     }
 
     messageInput.value = "";
+    pendingFiles = [];
+    renderAttachmentPreview();
 
     saveChats();
     renderMessages();
@@ -897,15 +961,21 @@ async function sendMessage() {
     messages.appendChild(loading);
 
     try {
+        const formData = new FormData();
+
+        formData.append("message", text);
+        formData.append(
+            "history",
+            JSON.stringify(chat.messages.slice(0, -1))
+        );
+
+        selectedFiles.forEach(file => {
+            formData.append("files", file);
+        });
+
         const response = await fetch("/chat", {
             method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({
-                message: text,
-                history: chat.messages.slice(0, -1)
-            })
+            body: formData
         });
 
         const data = await response.json();
@@ -918,7 +988,6 @@ async function sendMessage() {
             role: "assistant",
             content: data.reply
         });
-
     } catch (error) {
         chat.messages.push({
             role: "assistant",
@@ -934,11 +1003,6 @@ async function sendMessage() {
     renderChatList();
 }
 
-
-// ========================================
-// EVENT LISTENERS
-// ========================================
-
 sendBtn.addEventListener("click", sendMessage);
 
 messageInput.addEventListener("keydown", event => {
@@ -950,20 +1014,12 @@ messageInput.addEventListener("keydown", event => {
 
 newChatBtn.addEventListener("click", createNewChat);
 
-
-// ========================================
-// MOBILE SIDEBAR TOGGLE
-// ========================================
-
-menuBtn.addEventListener("click", (event) => {
+menuBtn.addEventListener("click", event => {
     event.stopPropagation();
     sidebar.classList.toggle("active");
 });
 
-
-// CLOSE SIDEBAR WHEN CLICKING OUTSIDE
-
-document.addEventListener("click", (event) => {
+document.addEventListener("click", event => {
     if (
         window.innerWidth <= 700 &&
         sidebar.classList.contains("active") &&
@@ -974,19 +1030,12 @@ document.addEventListener("click", (event) => {
     }
 });
 
-
-// CLOSE SIDEBAR WITH ESCAPE KEY
-
-document.addEventListener("keydown", (event) => {
+document.addEventListener("keydown", event => {
     if (event.key === "Escape") {
         sidebar.classList.remove("active");
+        attachMenu.classList.remove("active");
     }
 });
-
-
-// ========================================
-// SUGGESTION BUTTONS
-// ========================================
 
 document.querySelectorAll(".suggestion").forEach(button => {
     button.addEventListener("click", () => {
@@ -994,10 +1043,5 @@ document.querySelectorAll(".suggestion").forEach(button => {
         sendMessage();
     });
 });
-
-
-// ========================================
-// INITIALIZE
-// ========================================
 
 renderChatList();

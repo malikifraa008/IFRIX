@@ -9,14 +9,17 @@
 </head>
 <body>
 <div class="app-container">
+
     <aside class="sidebar" id="sidebar">
- <div class="brand">
-<div class="brand-symbol">∞</div>
-    <span>IFRIX</span>
+        <div class="brand">
+            <div class="brand-symbol">∞</div>
+            <span>IFRIX</span>
         </div>
+
         <button class="new-chat-btn" id="newChatBtn">
             <span>＋</span> New Chat
         </button>
+
         <div class="recent-heading">YOUR CONVERSATIONS</div>
         <div class="chat-list" id="chatList"></div>
 
@@ -29,16 +32,12 @@
                 </div>
             </div>
         </div>
-
     </aside>
 
-    <!-- MAIN AREA -->
     <main class="main-area">
 
         <header class="topbar">
             <button class="menu-btn" id="menuBtn">☰</button>
-
-            <!-- <span class="mobile-brand">IFRIX</span> -->
 
             <div class="status">
                 <span class="status-dot"></span>
@@ -51,8 +50,6 @@
 
             <div class="welcome-screen" id="welcomeScreen">
 
-                <!-- <p class="welcome-small">A NEW WAY TO THINK</p> -->
-
                 <h1>
                     Think beyond.<br>
                     Create with <span>IFRIX.</span>
@@ -62,6 +59,7 @@
                     Your personal space to explore ideas,
                     discover possibilities and create something amazing.
                 </p>
+
                 <div class="suggestions">
 
                     <button class="suggestion"
@@ -90,58 +88,109 @@
                             <small>Build something new</small>
                         </div>
                     </button>
-                </div>
 
+                </div>
             </div>
 
             <div class="messages" id="messages"></div>
 
         </section>
 
-        <!-- INPUT -->
-      <footer class="input-section">
+        <!-- INPUT SECTION -->
+        <footer class="input-section">
 
-    <div class="input-box">
+            <div class="input-box">
 
-        <textarea
-            id="messageInput"
-            placeholder="Ask IFRIX anything..."
-            rows="1"
-        ></textarea>
+                <!-- ATTACHMENT PREVIEW -->
+                <div class="attachment-preview" id="attachmentPreview"></div>
 
-        <div class="action-buttons">
+                <textarea
+                    id="messageInput"
+                    placeholder="Ask IFRIX anything..."
+                    rows="1"
+                ></textarea>
 
-            
-<button class="icon-btn" id="voiceBtn" title="Voice input">
-    <svg viewBox="0 0 24 24" width="21" height="21"
-         fill="none" stroke="currentColor"
-         stroke-width="2" stroke-linecap="round"
-         stroke-linejoin="round">
-        <rect x="9" y="2" width="6" height="12" rx="3"/>
-        <path d="M5 10a7 7 0 0 0 14 0"/>
-        <path d="M12 17v5"/>
-        <path d="M8 22h8"/>
-    </svg>
-</button>
+                <div class="action-buttons">
 
+                    <!-- ATTACHMENT BUTTON -->
+                    <div class="attach-wrapper">
 
-            <button class="send-btn" id="sendBtn" title="Send message">
-                ↑
-            </button>
+                        <button type="button"
+                            class="attach-btn"
+                            id="attachBtn"
+                            title="Attach files">
+                            +
+                        </button>
 
-        </div>
+                        <div class="attach-menu" id="attachMenu">
 
-    </div>
+                            <button type="button" id="photoOption">
+                                <span>📷</span> Photos
+                            </button>
 
-    <p class="footer-note">
-        IFRIX · Your thoughts, your space.<br>
-         IFRIX can make mistake,so double check responses
-            
-    </p>    
+                            <button type="button" id="fileOption">
+                                <span>📎</span> Files
+                            </button>
+
+                        </div>
+
+                        <input
+                            type="file"
+                            id="photoInput"
+                            accept="image/*"
+                            multiple
+                            hidden
+                        >
+
+                        <input
+                            type="file"
+                            id="fileInput"
+                            accept=".pdf,.docx,.txt"
+                            multiple
+                            hidden
+                        >
+
+                    </div>
+
+                    <!-- VOICE BUTTON -->
+                    <button class="icon-btn"
+                        id="voiceBtn"
+                        title="Voice input">
+
+                        <svg viewBox="0 0 24 24"
+                            width="21" height="21"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round">
+
+                            <rect x="9" y="2" width="6" height="12" rx="3"/>
+                            <path d="M5 10a7 7 0 0 0 14 0"/>
+                            <path d="M12 17v5"/>
+                            <path d="M8 22h8"/>
+
+                        </svg>
+                    </button>
+
+                    <!-- SEND BUTTON -->
+                    <button class="send-btn"
+                        id="sendBtn"
+                        title="Send message">
+                        ↑
+                    </button>
+
+                </div>
+            </div>
+
+            <p class="footer-note">
+                IFRIX · Your thoughts, your space.<br>
+                IFRIX can make mistake, so double check responses
+            </p>
+
         </footer>
 
     </main>
-
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
